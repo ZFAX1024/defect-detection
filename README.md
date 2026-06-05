@@ -2,21 +2,15 @@
 
 本项目是本科大三计算机视觉课程设计代码骨架，任务定义为：面向工业质检场景的产品表面缺陷检测与定位。主模型使用带预训练 PDN teacher 的 EfficientAD，baseline 使用 AutoEncoder 重建误差法，界面使用 Streamlit。
 
-当前实验策略是：保留已有 AutoEncoder baseline 结果，只重训 EfficientAD，并重新汇总两类模型的对比指标。
-
 ## 1. GPU 要求
 
 项目默认强制使用 NVIDIA GPU，不提供 CPU fallback。训练、测试、推理入口都会调用 `utils/device.py` 检查 CUDA；如果 `torch.cuda.is_available()` 为 `False`，脚本会直接退出。
-
-本项目默认使用 Windows PowerShell + Anaconda 环境 `cv_pytorch`，不创建项目内 `.venv`。
 
 ```powershell
 conda activate cv_pytorch
 Set-Location "<项目根目录>"
 python "scripts\check_cuda.py"
 ```
-
-你的 RTX 5080 环境建议使用支持 Blackwell / `sm_120` 的 CUDA 12.8 或更新版本 PyTorch wheel。
 
 ## 2. 数据集放置方式
 
@@ -75,8 +69,6 @@ python "scripts\check_teacher.py"
 
 ## 5. 正式实验
 
-当前 `experiments/configs/*.yaml` 只重跑 EfficientAD。AutoEncoder baseline 的旧结果保留在 `results/autoencoder/`，最终汇总时继续参与对比。
-
 ```powershell
 conda activate cv_pytorch
 Set-Location "<项目根目录>"
@@ -96,8 +88,6 @@ python "experiments\compare_models.py" --metrics-dir "results" --output "results
 
 ## 6. 定性分析与轻量消融
 
-正式实验完成后，可以生成报告中使用的定性案例图和轻量消融结果：
-
 ```powershell
 conda activate cv_pytorch
 Set-Location "<项目根目录>"
@@ -111,25 +101,3 @@ python "experiments\run_ablation.py" --category metal_nut --epochs 20 --pixel-au
 - `results/analysis/qualitative_cases/`
 - `results/analysis/ablation/`
 - `checkpoints/ablation/`
-
-## 7. Streamlit 界面
-
-```powershell
-conda activate cv_pytorch
-Set-Location "<项目根目录>"
-streamlit run "app.py"
-```
-
-界面支持上传工业产品图片、选择 EfficientAD 或 AutoEncoder、显示异常热力图、叠加图、异常分数和正常/异常判断。
-
-## 8. GitHub 上传说明
-
-以下内容不会上传：
-
-- `data/`
-- `weights/`
-- `checkpoints/`
-- `results/`
-- `*.pth`、`*.pt`、`*.ckpt`
-
-换电脑实验时，只需要重新安装依赖、放置 MVTec AD 数据集、放置 PDN teacher 权重，然后重新训练或复制本地 checkpoint。
