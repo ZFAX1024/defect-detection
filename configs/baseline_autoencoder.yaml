@@ -1,0 +1,24 @@
+project:
+  name: EfficientAD-Industrial-Anomaly
+
+data:
+  root: data/mvtec
+  category: bottle
+  image_size: 256
+  batch_size: 8
+  num_workers: 0
+
+train:
+  epochs: 20
+  learning_rate: 0.001
+  weight_decay: 0.00001
+  max_steps: null
+
+model:
+  latent_channels: 128
+  threshold_std_factor: 3.0
+
+output:
+  checkpoint_dir: checkpoints/autoencoder
+  result_dir: results/autoencoder
+

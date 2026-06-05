@@ -1,0 +1,7 @@
+category: bottle
+models:
+  - efficientad
+data_root: data/mvtec
+image_size: 256
+epochs: 20
+batch_size: 8

@@ -1,0 +1,7 @@
+# RTX 50 系列建议先安装 CUDA 12.8 或更新版本的 PyTorch wheel。
+# 用法：
+#   pip install -r requirements-cu128.txt
+--index-url https://download.pytorch.org/whl/cu128
+torch
+torchvision
+

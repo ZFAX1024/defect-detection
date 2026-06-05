@@ -1,0 +1,5 @@
+project_root: .
+data_root: data/mvtec
+checkpoint_root: checkpoints
+result_root: results
+

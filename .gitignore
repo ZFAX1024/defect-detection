@@ -1,0 +1,48 @@
+# Python cache
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.mypy_cache/
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Local data, checkpoints, and generated outputs
+data/mvtec/*
+!data/mvtec/README.md
+weights/*
+!weights/README.md
+!weights/efficientad/
+weights/efficientad/*
+!weights/efficientad/README.md
+checkpoints/*
+!checkpoints/.gitkeep
+results/*
+!results/.gitkeep
+outputs/
+docs/
+*.pth
+*.pt
+*.ckpt
+
+# Logs and temporary files
+*.log
+*.tmp
+*.zip
+*.docx
+*.pptx
+*.pdf
+*.drawio.bkp
+.streamlit/secrets.toml
+
+# Course report / presentation generation helpers
+scripts/build_course_report_docx.py
+scripts/build_report_drawio.py
+scripts/capture_streamlit_screenshots.py
+scripts/export_drawio_report_figures.ps1
+
+# IDE
+.idea/
+.vscode/
